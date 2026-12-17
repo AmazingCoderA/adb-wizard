@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+
+- **Distro packages for Linux**, all built from the same tagged source:
+  - **Flatpak** (`adb-wizard-linux-x86_64.flatpak`) with the app id
+    `io.github.amazingcodera.adbwizard`, desktop entry, AppStream metainfo and
+    a 256×256 icon. The sandbox has no bundled ADB: it proxies to the host
+    `adb` through `flatpak-spawn`.
+  - **Debian / Ubuntu** `.deb`, **Fedora / RHEL / openSUSE** `.rpm` and
+    **Arch Linux / Manjaro** pacman `.pkg.tar.zst`.
+- README download tables with per-distro buttons and install commands
+  (RU/EN), plus `packaging/` with the Flatpak manifest, nfpm config and
+  `cargo-sources.json` for reproducible offline builds.
+
+### Changed
+
+- Version bump to `0.3.0`.
+
 ## 0.2.1
 
 ### Added

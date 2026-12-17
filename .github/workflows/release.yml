@@ -49,9 +49,61 @@ jobs:
           path: ${{ matrix.artifact }}
           if-no-files-found: error
 
+  linux-packages:
+    name: Linux packages (.deb, .rpm, pacman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev
+      - name: cargo build --release
+        run: cargo build --release
+      - name: Install nfpm
+        run: |
+          curl -fsSL -o nfpm.tar.gz https://github.com/goreleaser/nfpm/releases/download/v2.43.0/nfpm_2.43.0_Linux_x86_64.tar.gz
+          sudo tar -xzf nfpm.tar.gz -C /usr/local/bin nfpm
+          nfpm --version
+      - name: Build distro packages
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          echo "Packaging version: $VERSION"
+          mkdir -p dist
+          cp target/release/adb-wizard dist/adb-wizard
+          chmod +x dist/adb-wizard
+          export VERSION
+          nfpm package -f packaging/nfpm.yaml -p deb -t "dist/adb-wizard_amd64.deb"
+          nfpm package -f packaging/nfpm.yaml -p rpm -t "dist/adb-wizard_x86_64.rpm"
+          nfpm package -f packaging/nfpm.yaml -p archlinux -t "dist/adb-wizard_x86_64.pkg.tar.zst"
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: dist/*
+          if-no-files-found: error
+
+  flatpak:
+    name: Flatpak bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: adb-wizard-linux-x86_64.flatpak
+          manifest-path: packaging/flatpak/io.github.amazingcodera.adbwizard.yml
+          artifact-name: adb-wizard-linux-x86_64.flatpak
+          cache-key: flatpak-builder-${{ github.sha }}
+          verbose: true
+
   publish:
     name: Publish release
-    needs: build
+    needs: [build, linux-packages, flatpak]
+    # Publish the binaries even if one of the optional packaging jobs failed.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

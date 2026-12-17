@@ -24,11 +24,29 @@
 
 ## 📥 Download
 
-| OS | File |
-|---|---|
-| **Windows 10/11** (x86_64) | [adb-wizard-windows-x86_64.exe](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-windows-x86_64.exe) |
-| **Linux** (x86_64) | [adb-wizard-linux-x86_64](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-linux-x86_64) |
-| **macOS** (Apple Silicon) | [adb-wizard-macos-aarch64](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-macos-aarch64) |
+[![Windows](https://img.shields.io/badge/Windows-x86__64-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-windows-x86_64.exe)
+[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-macos-aarch64)
+[![Linux binary](https://img.shields.io/badge/Linux-portable%20binary-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-linux-x86_64)
+
+**Linux packages:**
+
+[![Flatpak](https://img.shields.io/badge/Flatpak-.flatpak-4A90D9?style=for-the-badge&logo=flatpak&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-linux-x86_64.flatpak)
+[![Debian / Ubuntu](https://img.shields.io/badge/Debian%20%2F%20Ubuntu-.deb-A81D33?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard_amd64.deb)
+[![Fedora / RHEL](https://img.shields.io/badge/Fedora%20%2F%20RHEL-.rpm-294172?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard_x86_64.rpm)
+[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-pacman-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard_x86_64.pkg.tar.zst)
+
+| Platform | Package | Install |
+|---|---|---|
+| **Windows 10/11** (x86_64) | `adb-wizard-windows-x86_64.exe` | run the executable |
+| **macOS** (Apple Silicon) | `adb-wizard-macos-aarch64` | `chmod +x` and run |
+| **Linux** (x86_64, portable) | `adb-wizard-linux-x86_64` | `chmod +x` and run |
+| **Flatpak** (any distro) | `adb-wizard-linux-x86_64.flatpak` | `flatpak install --user ./adb-wizard-linux-x86_64.flatpak` |
+| **Debian / Ubuntu** | `adb-wizard_amd64.deb` | `sudo apt install ./adb-wizard_amd64.deb` |
+| **Fedora / RHEL / openSUSE** | `adb-wizard_x86_64.rpm` | `sudo dnf install ./adb-wizard_x86_64.rpm` |
+| **Arch Linux / Manjaro** | `adb-wizard_x86_64.pkg.tar.zst` | `sudo pacman -U ./adb-wizard_x86_64.pkg.tar.zst` |
+
+All Linux packages expect the Android platform tools (`adb`) to be installed on the system.
+The Flatpak has no bundled ADB: it calls the host `adb` through `flatpak-spawn`.
 
 All builds are produced by GitHub Actions from the tagged source. macOS builds target Apple Silicon; Intel macOS builds are not provided yet.
 
@@ -45,7 +63,7 @@ All builds are produced by GitHub Actions from the tagged source. macOS builds t
 | 🧾 **Tech info** | `getprop`, `ip addr`, `df`, `uname`, battery, display and CPU info in one dump |
 | 📶 **Ping** | ADB round-trip and device-to-internet ping (`8.8.8.8`) with one click |
 | 🚀 **GitHub** | Publish the project with one button through GitHub CLI (`gh`) |
-| 🎨 **Themes & languages** | Five accent palettes and a Russian/English UI switch |
+| 🎨 **Themes & languages** | Eight accent palettes and a Russian/English UI switch |
 
 ![Processes](docs/screenshot-processes.png)
 
@@ -170,6 +188,10 @@ src/
 .github/
   workflows/ci.yml      — test and build on Windows, Linux and macOS
   workflows/release.yml — multi-OS release assets on tag push
+packaging/
+  nfpm.yaml             — .deb / .rpm / pacman package definition
+  flatpak/              — Flatpak manifest, desktop entry, metainfo, icon,
+                          host-ADB wrapper and cargo-sources.json
 ```
 
 ## 🩺 Troubleshooting

@@ -1,0 +1,44 @@
+# nfpm configuration for the plain distro packages (.deb, .rpm, pacman).
+#
+# Build (VERSION is required, e.g. 0.3.0):
+#   nfpm package -f packaging/nfpm.yaml -p deb -t dist/adb-wizard_amd64.deb
+#   nfpm package -f packaging/nfpm.yaml -p rpm -t dist/adb-wizard_x86_64.rpm
+#   nfpm package -f packaging/nfpm.yaml -p archlinux -t dist/adb-wizard_x86_64.pkg.tar.zst
+#
+# The binary is expected at dist/adb-wizard.
+name: adb-wizard
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: "1"
+section: utils
+priority: optional
+maintainer: AmazingCoderA <https://github.com/AmazingCoderA>
+vendor: AmazingCoderA
+homepage: https://github.com/AmazingCoderA/adb-wizard
+license: MIT
+description: |
+  Monitor Android devices over ADB: CPU, GPU, RAM, battery, storage,
+  network, installed apps, screen streaming and a built-in ADB console.
+  Requires the Android platform tools (adb) on the host system.
+contents:
+  - src: dist/adb-wizard
+    dst: /usr/bin/adb-wizard
+  - src: packaging/flatpak/io.github.amazingcodera.adbwizard.desktop
+    dst: /usr/share/applications/io.github.amazingcodera.adbwizard.desktop
+  - src: packaging/flatpak/io.github.amazingcodera.adbwizard.metainfo.xml
+    dst: /usr/share/metainfo/io.github.amazingcodera.adbwizard.metainfo.xml
+  - src: packaging/flatpak/io.github.amazingcodera.adbwizard.png
+    dst: /usr/share/icons/hicolor/256x256/apps/io.github.amazingcodera.adbwizard.png
+  - src: LICENSE
+    dst: /usr/share/doc/adb-wizard/LICENSE
+overrides:
+  deb:
+    depends:
+      - adb
+  rpm:
+    depends:
+      - android-tools
+  archlinux:
+    depends:
+      - android-tools

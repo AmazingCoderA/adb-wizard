@@ -24,11 +24,29 @@
 
 ## 📥 Скачать
 
-| ОС | Файл |
-|---|---|
-| **Windows 10/11** (x86_64) | [adb-wizard-windows-x86_64.exe](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-windows-x86_64.exe) |
-| **Linux** (x86_64) | [adb-wizard-linux-x86_64](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-linux-x86_64) |
-| **macOS** (Apple Silicon) | [adb-wizard-macos-aarch64](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-macos-aarch64) |
+[![Windows](https://img.shields.io/badge/Windows-x86__64-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-windows-x86_64.exe)
+[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-macos-aarch64)
+[![Linux binary](https://img.shields.io/badge/Linux-portable%20binary-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-linux-x86_64)
+
+**Пакеты для Linux:**
+
+[![Flatpak](https://img.shields.io/badge/Flatpak-.flatpak-4A90D9?style=for-the-badge&logo=flatpak&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard-linux-x86_64.flatpak)
+[![Debian / Ubuntu](https://img.shields.io/badge/Debian%20%2F%20Ubuntu-.deb-A81D33?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard_amd64.deb)
+[![Fedora / RHEL](https://img.shields.io/badge/Fedora%20%2F%20RHEL-.rpm-294172?style=for-the-badge&logo=fedora&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard_x86_64.rpm)
+[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-pacman-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://github.com/AmazingCoderA/adb-wizard/releases/latest/download/adb-wizard_x86_64.pkg.tar.zst)
+
+| Платформа | Пакет | Установка |
+|---|---|---|
+| **Windows 10/11** (x86_64) | `adb-wizard-windows-x86_64.exe` | запустить файл |
+| **macOS** (Apple Silicon) | `adb-wizard-macos-aarch64` | `chmod +x` и запустить |
+| **Linux** (x86_64, портативный) | `adb-wizard-linux-x86_64` | `chmod +x` и запустить |
+| **Flatpak** (любой дистрибутив) | `adb-wizard-linux-x86_64.flatpak` | `flatpak install --user ./adb-wizard-linux-x86_64.flatpak` |
+| **Debian / Ubuntu** | `adb-wizard_amd64.deb` | `sudo apt install ./adb-wizard_amd64.deb` |
+| **Fedora / RHEL / openSUSE** | `adb-wizard_x86_64.rpm` | `sudo dnf install ./adb-wizard_x86_64.rpm` |
+| **Arch Linux / Manjaro** | `adb-wizard_x86_64.pkg.tar.zst` | `sudo pacman -U ./adb-wizard_x86_64.pkg.tar.zst` |
+
+Всем Linux-пакетам нужен установленный в системе `adb` (Android platform tools).
+В Flatpak ADB не встроен: приложение вызывает хостовый `adb` через `flatpak-spawn`.
 
 Все сборки делает GitHub Actions из исходников тега. macOS собирается для Apple Silicon; сборки для Intel macOS пока не предоставляются.
 
@@ -45,7 +63,7 @@
 | 🧾 **Тех. информация** | `getprop`, `ip addr`, `df`, `uname`, батарея, дисплей и CPU в одном дампе |
 | 📶 **Пинг** | Round-trip до ADB и пинг из телефона в интернет (`8.8.8.8`) одной кнопкой |
 | 🚀 **GitHub** | Публикация проекта одной кнопкой через GitHub CLI (`gh`) |
-| 🎨 **Темы и языки** | Пять палитр с акцентами и переключение русского/английского интерфейса |
+| 🎨 **Темы и языки** | Восемь палитр с акцентами и переключение русского/английского интерфейса |
 
 ![Процессы](docs/screenshot-processes.png)
 
@@ -170,6 +188,10 @@ src/
 .github/
   workflows/ci.yml      — тесты и сборка на Windows, Linux и macOS
   workflows/release.yml — мультиплатформенные ассеты релиза по тегу
+packaging/
+  nfpm.yaml             — описание пакетов .deb / .rpm / pacman
+  flatpak/              — манифест Flatpak, desktop-файл, metainfo, иконка,
+                          обёртка над хостовым ADB и cargo-sources.json
 ```
 
 ## 🩺 Диагностика

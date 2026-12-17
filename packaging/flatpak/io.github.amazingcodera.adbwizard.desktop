@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=ADB Wizard
+GenericName=Android Device Monitor
+Comment=Monitor Android devices over ADB: CPU, GPU, RAM, battery, apps, screen and console
+Comment[ru]=Монитор Android-устройства через ADB: CPU, GPU, RAM, батарея, приложения, экран и консоль
+Name[ru]=ADB Wizard
+Exec=adb-wizard
+Icon=io.github.amazingcodera.adbwizard
+Terminal=false
+Categories=Utility;System;Development;
+Keywords=adb;android;device;monitor;debug;cpu;battery;
+Keywords[ru]=adb;android;устройство;монитор;отладка;cpu;батарея;
+StartupNotify=true
+StartupWMClass=adb-wizard

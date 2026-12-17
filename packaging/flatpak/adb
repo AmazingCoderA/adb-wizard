@@ -1,0 +1,21 @@
+#!/bin/sh
+# ADB Wizard runs inside a Flatpak sandbox, where no adb binary is shipped.
+# Delegate every call to the adb installed on the host system instead.
+#
+# Requires the app to be granted:
+#   --talk-name=org.freedesktop.Flatpak
+#
+# If flatpak-spawn is unavailable (e.g. a normal distro package), fall back
+# to a regular adb found on PATH.
+if command -v flatpak-spawn >/dev/null 2>&1; then
+    exec flatpak-spawn --host adb "$@"
+fi
+
+for candidate in /usr/bin/adb /usr/local/bin/adb /opt/android-sdk/platform-tools/adb; do
+    if [ -x "$candidate" ]; then
+        exec "$candidate" "$@"
+    fi
+done
+
+echo "adb: no host adb binary found (install android-tools / platform-tools)" >&2
+exit 127

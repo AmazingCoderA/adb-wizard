@@ -1,0 +1,58 @@
+id: io.github.amazingcodera.adbwizard
+runtime: org.freedesktop.Platform
+runtime-version: "24.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: adb-wizard
+finish-args:
+  # ADB talks to the phone over the network (adb over TCP/IP).
+  - --share=network
+  - --share=ipc
+  # egui/eframe renders with OpenGL; support both Wayland and X11.
+  - --socket=wayland
+  - --socket=fallback-x11
+  # Let the host ADB reach USB devices, and allow flatpak-spawn to call it.
+  - --device=all
+  - --talk-name=org.freedesktop.Flatpak
+  # Saving screenshots / pulled files from the app.
+  - --filesystem=xdg-download
+  - --filesystem=xdg-pictures
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/adb-wizard/cargo-home
+    CARGO_NET_OFFLINE: "true"
+modules:
+  - name: adb-wizard
+    buildsystem: simple
+    build-commands:
+      - >-
+        cargo build --release --locked --offline
+        --config 'source.crates-io.replace-with="vendored-sources"'
+        --config 'source.vendored-sources.directory="cargo/vendor"'
+      - install -Dm755 target/release/adb-wizard /app/bin/adb-wizard
+      # The sandbox has no adb of its own, so proxy calls to the host binary.
+      - install -Dm755 packaging/flatpak/adb /app/bin/adb
+      - >-
+        install -Dm644 packaging/flatpak/io.github.amazingcodera.adbwizard.desktop
+        /app/share/applications/io.github.amazingcodera.adbwizard.desktop
+      - >-
+        install -Dm644 packaging/flatpak/io.github.amazingcodera.adbwizard.metainfo.xml
+        /app/share/metainfo/io.github.amazingcodera.adbwizard.metainfo.xml
+      - >-
+        install -Dm644 packaging/flatpak/io.github.amazingcodera.adbwizard.png
+        /app/share/icons/hicolor/256x256/apps/io.github.amazingcodera.adbwizard.png
+      - >-
+        install -Dm644 LICENSE
+        /app/share/licenses/io.github.amazingcodera.adbwizard/LICENSE
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - target
+          - docs
+          - "app-*.png"
+          - "*.log"
+      - cargo-sources.json

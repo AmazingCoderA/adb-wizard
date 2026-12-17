@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.amazingcodera.adbwizard</id>
+  <name>ADB Wizard</name>
+  <summary>Monitor Android devices over ADB</summary>
+  <summary xml:lang="ru">Монитор Android-устройства через ADB</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <description>
+    <p>
+      ADB Wizard is a lightweight desktop monitor for Android devices connected through ADB.
+      It shows live CPU and GPU load, memory usage, battery state, storage and network throughput,
+      and lets you manage installed apps, stream the device screen and run shell commands.
+    </p>
+    <p xml:lang="ru">
+      ADB Wizard — лёгкий настольный монитор Android-устройств, подключённых через ADB.
+      Показывает нагрузку CPU и GPU, память, состояние батареи, хранилище и скорость сети,
+      позволяет управлять установленными приложениями, транслировать экран и выполнять shell-команды.
+    </p>
+    <ul>
+      <li>Live overview: CPU, GPU, RAM, battery, /data, uptime, network</li>
+      <li>Process and memory lists with sorting</li>
+      <li>Installed apps: launch, stop, uninstall, clear data</li>
+      <li>Screen streaming with click and swipe control</li>
+      <li>Custom buttons and a built-in ADB console</li>
+      <li>Device ping and network diagnostics</li>
+      <li>Eight color themes and Russian/English UI</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.amazingcodera.adbwizard.desktop</launchable>
+
+  <url type="homepage">https://github.com/AmazingCoderA/adb-wizard</url>
+  <url type="bugtracker">https://github.com/AmazingCoderA/adb-wizard/issues</url>
+  <url type="vcs-browser">https://github.com/AmazingCoderA/adb-wizard</url>
+
+  <developer id="io.github.amazingcodera">
+    <name>AmazingCoderA</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Overview with CPU, GPU, RAM and battery graphs</caption>
+      <caption xml:lang="ru">Обзор с графиками CPU, GPU, RAM и батареи</caption>
+      <image type="source">https://raw.githubusercontent.com/AmazingCoderA/adb-wizard/main/docs/screenshot-overview.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Ocean theme</caption>
+      <caption xml:lang="ru">Тема «Океан»</caption>
+      <image type="source">https://raw.githubusercontent.com/AmazingCoderA/adb-wizard/main/docs/screenshot-ocean.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Processes tab</caption>
+      <caption xml:lang="ru">Вкладка процессов</caption>
+      <image type="source">https://raw.githubusercontent.com/AmazingCoderA/adb-wizard/main/docs/screenshot-processes.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="0.3.0" date="2026-11-17">
+      <description>
+        <p>Distro packages: Flatpak, .deb, .rpm and pacman (.pkg.tar.zst).</p>
+        <p xml:lang="ru">Пакеты для дистрибутивов: Flatpak, .deb, .rpm и pacman (.pkg.tar.zst).</p>
+      </description>
+    </release>
+    <release version="0.2.1" date="2026-11-17">
+      <description>
+        <p>GPU graph, fixed CPU load calculation and three new light themes.</p>
+        <p xml:lang="ru">График GPU, исправленный расчёт CPU и три новые светлые темы.</p>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-11-15">
+      <description>
+        <p>Linux build fixes, x11/wayland support and the built-in GitHub release publishing.</p>
+      </description>
+    </release>
+  </releases>
+</component>
