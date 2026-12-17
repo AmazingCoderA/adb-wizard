@@ -111,8 +111,9 @@ jobs:
   publish:
     name: Publish release
     needs: [build, linux-packages, flatpak]
-    # Publish the binaries even if one of the optional packaging jobs failed.
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    # Publish whatever was built, even if a packaging job or a queued runner
+    # failed. The check below guarantees the release is not empty.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -120,8 +121,14 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+          continue-on-error: true
       - name: List assets
         run: ls -lh dist
+      - name: Require at least one binary
+        run: |
+          test -f dist/adb-wizard-windows-x86_64.exe -o \
+            -f dist/adb-wizard-linux-x86_64 -o \
+            -f dist/adb-wizard-macos-aarch64
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
