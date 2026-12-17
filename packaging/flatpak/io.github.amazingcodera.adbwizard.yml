@@ -51,7 +51,11 @@ modules:
         path: ../..
         skip:
           - .git
+          - .flatpak-builder
           - target
+          - dist
+          - builddir
+          - _build
           - docs
           - "app-*.png"
           - "*.log"
